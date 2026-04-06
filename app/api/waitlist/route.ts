@@ -6,12 +6,17 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 export async function POST(request: Request) {
   const { email } = await request.json();
 
+  console.log("[waitlist] Email recibido:", email);
+  console.log("[waitlist] RESEND_API_KEY presente:", !!process.env.RESEND_API_KEY);
+  console.log("[waitlist] NOTIFICATION_EMAIL:", process.env.NOTIFICATION_EMAIL);
+
   if (!email || !email.includes("@")) {
     return NextResponse.json({ error: "Email inválido" }, { status: 400 });
   }
 
   const notificationEmail = process.env.NOTIFICATION_EMAIL;
   if (!notificationEmail) {
+    console.error("[waitlist] NOTIFICATION_EMAIL no definido");
     return NextResponse.json({ error: "Servidor no configurado" }, { status: 500 });
   }
 
