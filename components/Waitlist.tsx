@@ -5,16 +5,29 @@ import { useState } from "react";
 export default function Waitlist() {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!email.trim() || !email.includes("@")) {
       setError("Introduce un email válido");
       return;
     }
-    // TODO: conectar con base de datos
-    setSubmitted(true);
+    setLoading(true);
+    try {
+      const res = await fetch("/api/waitlist", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+      if (!res.ok) throw new Error();
+      setSubmitted(true);
+    } catch {
+      setError("Algo salió mal. Inténtalo de nuevo.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -51,8 +64,15 @@ export default function Waitlist() {
             </div>
             <button
               type="submit"
-              className="shrink-0 bg-white hover:bg-indigo-50 text-indigo-700 font-semibold text-sm px-5 py-3.5 rounded-xl transition-colors shadow-sm whitespace-nowrap"
+              disabled={loading}
+              className="shrink-0 bg-white hover:bg-indigo-50 disabled:opacity-70 text-indigo-700 font-semibold text-sm px-5 py-3.5 rounded-xl transition-colors shadow-sm whitespace-nowrap flex items-center gap-2"
             >
+              {loading && (
+                <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                </svg>
+              )}
               Quiero ser de los primeros
             </button>
           </form>
