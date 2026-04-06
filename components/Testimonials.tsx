@@ -36,9 +36,6 @@ export default function Testimonials() {
           <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4">
             Lo que dicen los maestros
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Más de 2.000 docentes ya usan ProfeAI para ahorrar horas cada semana.
-          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

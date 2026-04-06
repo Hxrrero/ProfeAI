@@ -31,7 +31,7 @@ export default function Pricing() {
             </div>
             <ul className="space-y-3">
               {[
-                "5 generaciones al mes",
+                "5 generaciones gratuitas (sin tarjeta)",
                 "Todos los tipos de material",
                 "Todas las comunidades autónomas",
                 "Descarga en PDF",
