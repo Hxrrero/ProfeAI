@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    await resend.emails.send({
+    const { data, error } = await resend.emails.send({
       from: "ProfeAI <onboarding@resend.dev>",
       to: notificationEmail,
       subject: "🎉 Nuevo registro en la lista de espera de ProfeAI",
@@ -31,9 +31,15 @@ export async function POST(request: Request) {
       `,
     });
 
+    if (error) {
+      console.error("Resend error:", JSON.stringify(error));
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+
+    console.log("Email enviado, id:", data?.id);
     return NextResponse.json({ ok: true });
   } catch (error) {
-    console.error("Error enviando email:", error);
+    console.error("Error inesperado:", error);
     return NextResponse.json({ error: "Error al enviar notificación" }, { status: 500 });
   }
 }
